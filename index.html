@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lake Side – Event Factory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html{scroll-behavior:smooth} body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+    .glass{backdrop-filter:blur(8px);background:rgba(2,6,23,.6)}
+    .card{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04)}
+    .hero-grad{background:radial-gradient(900px 500px at 50% 20%, rgba(217,70,239,.18), rgba(34,211,238,.16) 30%, transparent 60%), linear-gradient(#020617, #0b1220 55%, #020617)}
+    .cursor-glow{position:fixed;inset:0;pointer-events:none;z-index:10}
+    .cursor-glow::before{content:"";position:absolute;transform:translate(-50%,-50%);width:320px;height:320px;border-radius:50%;filter:blur(70px);background:radial-gradient(circle at center, rgba(217,70,239,.18), rgba(34,211,238,.14) 60%, transparent 70%)}
+    .marquee{display:flex;overflow:hidden;gap:2rem;white-space:nowrap}
+    .marquee-track{display:flex;gap:2rem;animation:mar 20s linear infinite}
+    @keyframes mar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    .progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#e879f9,#22d3ee);width:0;z-index:50}
+  </style>
+</head>
+<body class="text-white bg-slate-950 hero-grad">
+  <div class="progress" id="progress"></div>
+  <div class="cursor-glow" id="glow"></div>
+
+  <header class="sticky top-0 z-40 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <img src="assets/logo.png" alt="Lake Side Event Factory" class="h-9 w-auto">
+        <span class="sr-only">Lake Side – Event Factory</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#servizi" class="hover:text-white text-white/80" data-i18n="nav_services">Servizi</a>
+        <a href="#allestimenti" class="hover:text-white text-white/80" data-i18n="nav_setups">Allestimenti</a>
+        <a href="#pacchetti" class="hover:text-white text-white/80" data-i18n="nav_packages">Pacchetti</a>
+        <a href="#portfolio" class="hover:text-white text-white/80" data-i18n="nav_portfolio">Portfolio</a>
+        <a href="#contatti" class="hover:text-white text-white/80" data-i18n="nav_contact">Contatti</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="#contatti" class="magnet inline-flex items-center rounded-2xl bg-fuchsia-500/90 hover:bg-fuchsia-500 px-4 py-2 text-sm font-medium shadow-lg shadow-fuchsia-500/30 transition" data-i18n="cta_quote">Richiedi un preventivo</a>
+        <button id="langToggle" class="rounded-xl border border-white/15 px-3 py-1.5 text-xs hover:bg-white/10 transition" aria-label="Language">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="home" class="relative overflow-hidden">
+    <div class="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-fuchsia-500/25 blur-3xl" id="b1"></div>
+    <div class="absolute -bottom-24 -right-24 h-[28rem] w-[28rem] rounded-full bg-cyan-400/25 blur-3xl" id="b2"></div>
+    <div class="max-w-7xl mx-auto px-4 py-20 md:py-28 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-semibold leading-tight tracking-tight">
+          <span data-i18n="hero_title_1">Service audio, luci</span> <span class="text-fuchsia-400" data-i18n="hero_title_2">e allestimenti festival</span>
+        </h1>
+        <p class="mt-4 text-white/80 max-w-prose" data-i18n="hero_sub">Progettiamo e realizziamo eventi a forte impatto visivo e sonoro. Dalla consolle del DJ al DSP e PA, fino a decorazioni immersive: pensiamo a tutto, tu pensa a far ballare la gente.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#servizi" class="magnet rounded-2xl bg-white/10 hover:bg-white/15 px-4 py-2 text-sm" data-i18n="hero_btn_services">Scopri i servizi</a>
+          <a href="#contatti" class="magnet rounded-2xl bg-fuchsia-500 hover:bg-fuchsia-600 px-4 py-2 text-sm font-medium shadow-lg shadow-fuchsia-500/30" data-i18n="hero_btn_contact">Parla con noi</a>
+        </div>
+        <div class="mt-6 flex items-center gap-6 text-xs text-white/60">
+          <div>🔊 <span data-i18n="hero_bullet_1">Audio affidabile fino a 5kW+</span></div>
+          <div>✨ <span data-i18n="hero_bullet_2">Decorazioni stile festival</span></div>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="aspect-video w-full rounded-3xl card shadow-2xl overflow-hidden reveal">
+          <div class="grid h-full w-full grid-cols-3">
+            <div style="background:url('https://images.unsplash.com/photo-1574805319488-0e9ce1b5f88e?q=80&w=1200&auto=format&fit=crop') center/cover"></div>
+            <div style="background:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop') center/cover"></div>
+            <div style="background:url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1200&auto=format&fit=crop') center/cover"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-y border-white/10 bg-white/5">
+      <div class="marquee py-3">
+        <div class="marquee-track">
+          <span class="text-white/80">Festival vibe</span><span class="text-white/40">•</span>
+          <span class="text-white/80">Audio & Lighting</span><span class="text-white/40">•</span>
+          <span class="text-white/80">Decor & Set Design</span><span class="text-white/40">•</span>
+          <span class="text-white/80">Lake Side Event Factory</span><span class="text-white/40">•</span>
+          <span class="text-white/80">Festival vibe</span><span class="text-white/40">•</span>
+          <span class="text-white/80">Audio & Lighting</span><span class="text-white/40">•</span>
+          <span class="text-white/80">Decor & Set Design</span><span class="text-white/40">•</span>
+          <span class="text-white/80">Lake Side Event Factory</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servizi" class="max-w-7xl mx-auto px-4 py-16 md:py-20">
+    <div class="mb-10">
+      <h2 class="text-3xl font-semibold tracking-tight" data-i18n="services_title">Servizi</h2>
+      <p class="mt-2 text-white/70" data-i18n="services_sub">Soluzioni modulari per eventi DJ-centrici, indoor e outdoor.</p>
+    </div>
+    <div class="grid gap-6 md:grid-cols-3">
+      <div class="rounded-3xl card p-6 shadow-xl tilt reveal"><div class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10">🎧</div><h3 class="mt-4 text-lg font-semibold" data-i18n="srv1_title">Service Audio per DJ</h3><p class="mt-2 text-sm text-white/70" data-i18n="srv1_desc">Console incoming ready, routing con mixer rack, DSP, diffusione main e monitor DJ.</p></div>
+      <div class="rounded-3xl card p-6 shadow-xl tilt reveal"><div class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10">💡</div><h3 class="mt-4 text-lg font-semibold" data-i18n="srv2_title">Luci & Atmosfere</h3><p class="mt-2 text-sm text-white/70" data-i18n="srv2_desc">Fari a LED, barre, teste mobili, festoni e pixel per creare dinamiche e scene.</p></div>
+      <div class="rounded-3xl card p-6 shadow-xl tilt reveal"><div class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10">🎉</div><h3 class="mt-4 text-lg font-semibold" data-i18n="srv3_title">Decorazioni Festival</h3><p class="mt-2 text-sm text-white/70" data-i18n="srv3_desc">Bunting, nastri, textile drape, neon, teepee e corner instagrammabili.</p></div>
+    </div>
+  </section>
+
+  <section id="allestimenti" class="max-w-7xl mx-auto px-4 py-16 md:py-20">
+    <div class="mb-10">
+      <h2 class="text-3xl font-semibold tracking-tight" data-i18n="setups_title">Concept di allestimento</h2>
+      <p class="mt-2 text-white/70" data-i18n="setups_sub">Ispirazioni pronte all’uso che possiamo adattare al tuo evento.</p>
+    </div>
+    <div class="grid gap-6 md:grid-cols-4">
+      <div class="relative overflow-hidden rounded-3xl card reveal"><div class="aspect-[4/3]" style="background:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop') center/cover"></div><div class="p-4"><h3 class="text-lg font-semibold">Beach/Boho</h3></div></div>
+      <div class="relative overflow-hidden rounded-3xl card reveal"><div class="aspect-[4/3]" style="background:url('https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1200&auto=format&fit=crop') center/cover"></div><div class="p-4"><h3 class="text-lg font-semibold">Neon/Rave</h3></div></div>
+      <div class="relative overflow-hidden rounded-3xl card reveal"><div class="aspect-[4/3]" style="background:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop') center/cover"></div><div class="p-4"><h3 class="text-lg font-semibold">Garden/Feston</h3></div></div>
+      <div class="relative overflow-hidden rounded-3xl card reveal"><div class="aspect-[4/3]" style="background:url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1200&auto=format&fit=crop') center/cover"></div><div class="p-4"><h3 class="text-lg font-semibold">Urban/Industrial</h3></div></div>
+    </div>
+  </section>
+
+  <section id="pacchetti" class="max-w-7xl mx-auto px-4 py-16 md:py-20">
+    <div class="mb-10"><h2 class="text-3xl font-semibold tracking-tight" data-i18n="packages_title">Pacchetti</h2><p class="mt-2 text-white/70" data-i18n="packages_sub">Scegli un pacchetto base e personalizzalo con extra su misura.</p></div>
+    <div class="grid gap-6 md:grid-cols-3"><div class="rounded-3xl card p-6 shadow-xl reveal"><h3 class="text-xl font-semibold">Starter</h3><div class="mt-2 text-2xl font-bold" data-i18n="pkg1_price">da 590€</div></div><div class="rounded-3xl card p-6 shadow-xl reveal"><h3 class="text-xl font-semibold">Festival</h3><div class="mt-2 text-2xl font-bold" data-i18n="pkg2_price">da 1.290€</div></div><div class="rounded-3xl card p-6 shadow-xl reveal"><h3 class="text-xl font-semibold">Signature</h3><div class="mt-2 text-2xl font-bold" data-i18n="pkg3_price">su preventivo</div></div></div>
+  </section>
+
+  <section id="portfolio" class="max-w-7xl mx-auto px-4 py-16 md:py-20">
+    <div class="mb-10"><h2 class="text-3xl font-semibold tracking-tight">Portfolio</h2><p class="mt-2 text-white/70" data-i18n="portfolio_sub">Uno sguardo ad alcuni look & mood che realizziamo.</p></div>
+    <div class="grid gap-6 md:grid-cols-3"><div class="relative overflow-hidden rounded-3xl card reveal"><div class="aspect-video" style="background:url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop') center/cover"></div></div><div class="relative overflow-hidden rounded-3xl card reveal"><div class="aspect-video" style="background:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop') center/cover"></div></div><div class="relative overflow-hidden rounded-3xl card reveal"><div class="aspect-video" style="background:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop') center/cover"></div></div></div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 py-16 md:py-20">
+    <div class="rounded-3xl border border-fuchsia-400/30 bg-gradient-to-r from-fuchsia-600/10 to-cyan-500/10 p-8 md:p-10 text-center shadow-2xl reveal">
+      <h3 class="text-2xl md:text-3xl font-semibold" data-i18n="cta_title">Pronto a creare il tuo evento Lake Side?</h3>
+      <p class="mt-2 text-white/80" data-i18n="cta_sub">Dai beach party ai private event: portiamo il mood festival ovunque.</p>
+      <a href="#contatti" class="magnet mt-6 inline-flex items-center gap-2 rounded-2xl bg-fuchsia-500 hover:bg-fuchsia-600 px-6 py-3 text-sm font-medium shadow-lg shadow-fuchsia-500/30" data-i18n="cta_btn">Parlaci del tuo evento</a>
+    </div>
+  </section>
+
+  <section id="contatti" class="max-w-7xl mx-auto px-4 py-16 md:py-24">
+    <div class="grid md:grid-cols-2 gap-10 items-start">
+      <div class="reveal">
+        <h2 class="text-3xl font-semibold tracking-tight" data-i18n="contact_title">Contatti</h2>
+        <p class="mt-2 text-white/70" data-i18n="contact_sub">Raccontaci data, location e numero ospiti: rispondiamo in 24h con una proposta chiara.</p>
+        <div class="mt-6 space-y-3 text-white/80">
+          <p>📞 <span data-i18n="contact_phone">+39 000 000 0000</span></p>
+          <p>✉️ <span data-i18n="contact_mail">info@lakeside-eventfactory.com</span></p>
+          <p>📍 <span data-i18n="contact_where">Lago Maggiore – Lombardia / Ticino</span></p>
+      </div></div>
+      <form class="rounded-3xl card p-6 shadow-xl space-y-4 reveal">
+        <div><label class="text-sm text-white/80" data-i18n="form_name">Nome</label><input class="mt-1 w-full rounded-xl bg-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-fuchsia-500/40" placeholder="Il tuo nome"/></div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div><label class="text-sm text-white/80" data-i18n="form_email">Email</label><input type="email" class="mt-1 w-full rounded-xl bg-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-fuchsia-500/40" placeholder="es. nome@email.com"/></div>
+          <div><label class="text-sm text-white/80" data-i18n="form_phone">Telefono</label><input class="mt-1 w-full rounded-xl bg-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-fuchsia-500/40" placeholder="es. +39 333…"/></div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div><label class="text-sm text-white/80" data-i18n="form_date">Data evento</label><input type="date" class="mt-1 w-full rounded-xl bg-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-fuchsia-500/40"/></div>
+          <div><label class="text-sm text-white/80" data-i18n="form_location">Location</label><input class="mt-1 w-full rounded-xl bg-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-fuchsia-500/40" placeholder="Città / venue"/></div>
+          <div><label class="text-sm text-white/80" data-i18n="form_guests">Ospiti</label><input type="number" class="mt-1 w-full rounded-xl bg-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-fuchsia-500/40" placeholder="es. 150"/></div>
+        </div>
+        <div><label class="text-sm text-white/80" data-i18n="form_message">Messaggio</label><textarea rows="4" class="mt-1 w-full rounded-xl bg-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-fuchsia-500/40" placeholder="Raccontaci l'idea, mood, budget indicativo…"></textarea></div>
+        <button type="button" class="w-full rounded-2xl bg-fuchsia-500 hover:bg-fuchsia-600 px-4 py-2 font-medium shadow-lg shadow-fuchsia-500/30" data-i18n="form_send">Invia richiesta</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-8 text-sm text-white/60 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p>© <span id="year"></span> Lake Side – Event Factory. <span data-i18n="rights">Tutti i diritti riservati.</span></p>
+      <a href="#home" id="toTop" class="hidden md:inline-flex rounded-xl border border-white/15 px-3 py-1.5 hover:bg-white/10">↑ Top</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const progress = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const s = window.scrollY; const h = document.body.scrollHeight - window.innerHeight;
+      progress.style.width = (s / h) * 100 + '%';
+    });
+    const glow = document.getElementById('glow');
+    const move = (e)=>{ glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; };
+    window.addEventListener('pointermove', move);
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.reveal', { opacity:0, y:24, duration:0.8, stagger:0.15, ease:'power2.out', scrollTrigger:{ trigger:'.reveal', start:'top 85%' }});
+    gsap.to('#b1', { yPercent:-20, scrollTrigger:{ scrub:true }});
+    gsap.to('#b2', { yPercent:20, scrollTrigger:{ scrub:true }});
+    document.querySelectorAll('.magnet').forEach(btn=>{
+      const strength = 10;
+      btn.addEventListener('mousemove', (e)=>{
+        const r = btn.getBoundingClientRect(); const x = e.clientX - (r.left + r.width/2); const y = e.clientY - (r.top + r.height/2);
+        btn.style.transform = `translate(${x/strength}px, ${y/strength}px)`;
+      });
+      btn.addEventListener('mouseleave', ()=> btn.style.transform = 'translate(0,0)');
+    });
+    const dict = {
+      it:{nav_services:"Servizi",nav_setups:"Allestimenti",nav_packages:"Pacchetti",nav_portfolio:"Portfolio",nav_contact:"Contatti",cta_quote:"Richiedi un preventivo",hero_title_1:"Service audio, luci",hero_title_2:"e allestimenti festival",hero_sub:"Progettiamo e realizziamo eventi a forte impatto visivo e sonoro. Dalla consolle del DJ al DSP e PA, fino a decorazioni immersive: pensiamo a tutto, tu pensa a far ballare la gente.",hero_btn_services:"Scopri i servizi",hero_btn_contact:"Parla con noi",hero_bullet_1:"Audio affidabile fino a 5kW+",hero_bullet_2:"Decorazioni stile festival",services_title:"Servizi",services_sub:"Soluzioni modulari per eventi DJ-centrici, indoor e outdoor.",srv1_title:"Service Audio per DJ",srv1_desc:"Console incoming ready, routing con mixer rack, DSP, diffusione main e monitor DJ.",srv2_title:"Luci & Atmosfere",srv2_desc:"Fari a LED, barre, teste mobili, festoni e pixel per creare dinamiche e scene.",srv3_title:"Decorazioni Festival",srv3_desc:"Bunting, nastri, textile drape, neon, teepee e corner instagrammabili.",setups_title:"Concept di allestimento",setups_sub:"Ispirazioni pronte all’uso che possiamo adattare al tuo evento.",packages_title:"Pacchetti",packages_sub:"Scegli un pacchetto base e personalizzalo con extra su misura.",pkg1_price:"da 590€",pkg2_price:"da 1.290€",pkg3_price:"su preventivo",portfolio_sub:"Uno sguardo ad alcuni look & mood che realizziamo.",cta_title:"Pronto a creare il tuo evento Lake Side?",cta_sub:"Dai beach party ai private event: portiamo il mood festival ovunque.",cta_btn:"Parlaci del tuo evento",contact_title:"Contatti",contact_sub:"Raccontaci data, location e numero ospiti: rispondiamo in 24h con una proposta chiara.",contact_phone:"+39 000 000 0000",contact_mail:"info@lakeside-eventfactory.com",contact_where:"Lago Maggiore – Lombardia / Ticino",form_name:"Nome",form_email:"Email",form_phone:"Telefono",form_date:"Data evento",form_location:"Location",form_guests:"Ospiti",form_message:"Messaggio",form_send:"Invia richiesta",rights:"Tutti i diritti riservati."},
+      en:{nav_services:"Services",nav_setups:"Setups",nav_packages:"Packages",nav_portfolio:"Portfolio",nav_contact:"Contact",cta_quote:"Get a quote",hero_title_1:"Audio & lighting",hero_title_2:"with festival-style decor",hero_sub:"We design and deliver events with powerful sound and immersive visuals. From the DJ console to DSP and PA, plus festival-style decor: we handle the setup, you make people dance.",hero_btn_services:"See services",hero_btn_contact:"Talk to us",hero_bullet_1:"Reliable audio up to 5kW+",hero_bullet_2:"Festival-style decorations",services_title:"Services",services_sub:"Modular solutions for DJ-centric events, indoor and outdoor.",srv1_title:"DJ Audio Service",srv1_desc:"Incoming-ready console, rack mixer routing, DSP, main PA and DJ monitors.",srv2_title:"Lighting & Atmosphere",srv2_desc:"LED pars, bars, moving heads, festoon and pixels to craft scenes.",srv3_title:"Festival Decor",srv3_desc:"Bunting, ribbons, textile drape, neon, teepee and IG-ready corners.",setups_title:"Setup Concepts",setups_sub:"Ready-to-go inspirations we tailor to your event.",packages_title:"Packages",packages_sub:"Pick a base package and customize with add-ons.",pkg1_price:"from €590",pkg2_price:"from €1,290",pkg3_price:"on request",portfolio_sub:"A quick look at some moods we build.",cta_title:"Ready to craft your Lake Side event?",cta_sub:"From beach parties to private events: we bring the festival vibe anywhere.",cta_btn:"Tell us about your event",contact_title:"Contact",contact_sub:"Tell us the date, location and guest count: we reply within 24h with a clear proposal.",contact_phone:"+39 000 000 0000",contact_mail:"info@lakeside-eventfactory.com",contact_where:"Lake Maggiore – Lombardy / Ticino",form_name:"Name",form_email:"Email",form_phone:"Phone",form_date:"Event date",form_location:"Location",form_guests:"Guests",form_message:"Message",form_send:"Send request",rights:"All rights reserved."}
+    };
+    function applyLang(lang){ document.documentElement.lang = lang==='en' ? 'en' : 'it';
+      document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n'); const v=dict[lang][k]; if(v) el.textContent=v;});
+      document.getElementById('langToggle').textContent = lang==='en' ? 'IT' : 'EN'; localStorage.setItem('lakeside_lang', lang); }
+    const saved = localStorage.getItem('lakeside_lang') || 'it'; applyLang(saved);
+    document.getElementById('langToggle').addEventListener('click', ()=>{ const c=localStorage.getItem('lakeside_lang')||'it'; applyLang(c==='it'?'en':'it');});
+    document.getElementById('toTop').addEventListener('click', (e)=>{ e.preventDefault(); window.scrollTo({top:0, behavior:'smooth'}); });
+  </script>
+</body>
+</html>
